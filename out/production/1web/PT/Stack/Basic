@@ -1,0 +1,115 @@
+
+> push() - insert
+> pop() - remove
+> peek() - top element
+> Overflow state - when it is completely full
+> Underflow state
+
+
+Initially top of the stack = -1
+
+
+Expression Evaluation ->
+    > Infix Notation : A+B
+    > Prefix Notation : +AB
+    > Postfix Notation : AB+
+
+Infix Notation :-
+
+Prefix Notation ;- +AB
+ = +3*4 5
+ = +3 20
+ = 23
+
+ = * + 3 4 5
+ = * 7 5
+ = 35
+
+Postfix Notation :- AB+
+=3 4 5 * +
+=3 20 +
+=23
+
+=3 4 + 5 *
+= 7 5 *
+
+
+package PT.Stack.Array;
+
+import java.util.Scanner;
+
+public class arrMain {
+    int arr[];
+    int top;
+    int capacity;
+
+    // Constructor
+    arrMain(int size) {
+        capacity = size;
+        arr = new int[capacity];
+        top = -1;
+    }
+
+    // Push method
+    public void push(int val) {
+        if (top == capacity - 1) {
+            System.out.println("Stack is full");
+            return;
+        }
+        arr[++top] = val;
+    }
+
+    // Pop method
+    public int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty");
+            return -1;
+        }
+        return arr[top--];
+    }
+
+    // Peek method
+    public int peek() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty");
+            return -1;
+        }
+        return arr[top];
+    }
+
+    // Check if stack is empty
+    public boolean isEmpty() {
+        return top == -1;
+    }
+
+    // Display stack elements
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty");
+            return;
+        }
+        System.out.println("Stack elements:");
+        for (int i = top; i >= 0; i--) {
+            System.out.println(arr[i]);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter stack size: ");
+        int s = sc.nextInt();
+
+        arrMain sa = new arrMain(s);
+
+        System.out.println("Enter stack elements:");
+        for (int i = 0; i < s; i++) {
+            int n = sc.nextInt();
+            sa.push(n);
+        }
+
+        // Display the stack
+        sa.display();
+
+        sc.close();
+    }
+}
